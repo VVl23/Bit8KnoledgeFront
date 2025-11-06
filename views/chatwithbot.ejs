@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с ИИ-помощником</title>
+    <style>
+        :root {
+            --primary-color: #1e88e5;
+            --primary-dark: #1565c0;
+            --bg-color: #ffffff;
+            --chat-bg: #f5f5f5;
+            --user-msg: #e3f2fd;
+            --ai-msg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: var(--chat-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--user-msg);
+            color: var(--text-color);
+            border-bottom-right-radius: 4px;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background-color: var(--ai-msg);
+            color: var(--text-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #757575;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+            resize: none;
+            min-height: 20px;
+            max-height: 120px;
+        }
+
+        .message-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .send-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .send-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .send-button svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            background-color: var(--ai-msg);
+            border-radius: 18px;
+            align-self: flex-start;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #9e9e9e;
+            border-radius: 50%;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnimation {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .ai-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        /* Для мобильных устройств */
+        @media (max-width: 600px) {
+            .chat-container {
+                padding: 10px;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+        }
+
+        .container2 {
+            display: flex;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container2">
+        <%- include('perskab/sidebar.ejs', {activeItem : 'chatbot' })-%>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="ai-label">ИИ-помощник</div>
+                        Привет! Я ваш ИИ-помощник. Чем могу помочь?
+                        <div class="message-time">Сегодня, 12:00</div>
+                    </div>
+
+                    <!-- Пример сообщения пользователя -->
+                    <!--
+            <div class="message user-message">
+                Привет! Как у тебя дела?
+                <div class="message-time">Сегодня, 12:01</div>
+            </div>
+            -->
+
+                    <div class="typing-indicator" id="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <textarea class="message-input" id="message-input" placeholder="Напишите сообщение..."
+                        rows="1"></textarea>
+                    <button class="send-button" id="send-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <script>
+                const API_LINK = "<%=dataE.API_LINK %>"
+                document.addEventListener('DOMContentLoaded', function () {
+                    const chatMessages = document.getElementById('chat-messages');
+                    const messageInput = document.getElementById('message-input');
+                    const sendButton = document.getElementById('send-button');
+                    const typingIndicator = document.getElementById('typing-indicator');
+
+                    // Автоматическое увеличение высоты textarea при вводе текста
+                    messageInput.addEventListener('input', function () {
+                        this.style.height = 'auto';
+                        this.style.height = (this.scrollHeight) + 'px';
+                    });
+
+                    // Отправка сообщения при нажатии Enter (без Shift)
+                    messageInput.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            sendMessage();
+                        }
+                    });
+
+                    // Отправка сообщения при клике на кнопку
+                    sendButton.addEventListener('click', sendMessage);
+
+                    async function sendMessage() {
+                        const messageText = messageInput.value.trim();
+                        if (messageText === '') return;
+
+                        // Добавляем сообщение пользователя в чат
+                        addMessage(messageText, 'user');
+                        messageInput.value = '';
+                        messageInput.style.height = 'auto';
+
+                        // Показываем индикатор набора сообщения
+                        typingIndicator.style.display = 'flex';
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                        // Имитация ответа ИИ (в реальном приложении здесь будет запрос к API)
+                        typingIndicator.style.display = 'none';
+                        const aiResponse = await generateAIResponse(messageText);
+                        addMessage(aiResponse, 'ai');
+                    }
+
+                    function addMessage(text, sender) {
+                        const now = new Date();
+                        const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                        const messageDiv = document.createElement('div');
+                        messageDiv.className = `message ${sender}-message`;
+
+                        if (sender === 'ai') {
+                            const aiLabel = document.createElement('div');
+                            aiLabel.className = 'ai-label';
+                            aiLabel.textContent = 'ИИ-помощник';
+                            messageDiv.appendChild(aiLabel);
+                        }
+
+                        messageDiv.appendChild(document.createTextNode(text));
+
+                        const timeDiv = document.createElement('div');
+                        timeDiv.className = 'message-time';
+                        timeDiv.textContent = `Сегодня, ${timeString}`;
+                        messageDiv.appendChild(timeDiv);
+
+                        chatMessages.insertBefore(messageDiv, typingIndicator);
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }
+
+                    async function generateAIResponse(userMessage) {
+                        // Простая логика ответов (в реальном приложении будет подключение к ИИ)
+                        const jsonmessage = await JSON.stringify({ usermessg: userMessage });
+                        console.log(jsonmessage);
+                        response = await fetch(API_LINK + "api/MessageBot", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: jsonmessage
+                        });
+                        if (!response.ok) {
+                            throw new Error('GetQuestionFailed')
+                        }
+                        data = await response.json();
+                        const finalAnswer = await data.answer;
+                        // Простая логика ответа в зависимости от вопроса
+                        return finalAnswer;
+                    }
+                });
+            </script>
+    </div>
+</body>
+
+</html>

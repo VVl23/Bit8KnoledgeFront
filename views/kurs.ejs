@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Название курса - Лекция</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: #1e88e5;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .lecture-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: white;
+            margin: 0;
+        }
+
+        h2 {
+            color: #1e88e5;
+            margin-top: 0;
+        }
+
+        .test-button {
+            display: inline-block;
+            background-color: #1e88e5;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .test-button:hover {
+            background-color: #1565c0;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background-color: #e0e0e0;
+            margin-bottom: 30px;
+            border-radius: 3px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 100%;
+            background-color: #1e88e5;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Восьмеричные числа</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <div class="lecture-content">
+            <h2>Восьмеричные числа (лекция)</h2>
+
+            <p>Здесь размещается текст лекции. Это пример содержания, которое будет заменено на ваше фактическое учебное
+                содержание.</p>
+
+            <p>Восьмеричная система счисления использует основание 8 и включает цифры от 0 до 7. Она была популярна в
+                ранних компьютерных системах, так как позволяла удобно представлять двоичные данные: каждая восьмеричная
+                цифра соответствует трём битам</p>
+            <p>Перевод между восьмеричной и двоичной системами упрощается благодаря их совместимости. Каждую цифру
+                восьмеричного числа можно заменить на соответствующую трёхбитную двоичную группу. </p>
+            <p> Обратный перевод также прост: двоичное число разбивается на группы по три бита (начиная справа), и
+                каждая группа заменяется восьмеричной цифрой</p>
+            <h3>Применение восьмеричных чисел в программировании</h3>
+            <p>Хотя сегодня чаще используется шестнадцатеричная система, восьмеричные числа всё ещё встречаются в
+                некоторых языках программирования, например, в C и Python, где они обозначаются префиксом</p>
+            <p>Они полезны для работы с правами доступа в Unix-системах, где каждая цифра восьмеричного числа задаёт
+                права для пользователя, группы и остальных.</p>
+            <h3>Ограничения и сравнение с другими системами</h3>
+            <p>Главный недостаток восьмеричной системы — меньшая компактность по сравнению с шестнадцатеричной, которая
+                лучше подходит для современных компьютеров (одна hex-цифра заменяет четыре бита). Однако восьмеричная
+                система остаётся важной для понимания исторических аспектов информатики и некоторых низкоуровневых
+                задач, где удобно работать с группами из трёх битов.</p>
+             
+        </div>
+        <button class="test-button" onclick="GoToQuestion()">Суммировать лекцию</button>
+        <div class="lecture-content">
+            <h2>Тест по восьмеричным числа</h2>
+
+            <p>Здесь размещается текст лекции. Это пример содержания, которое будет заменено на ваше фактическое учебное
+                содержание.</p>
+
+            <div class="button-container">
+                <button class="test-button" onclick="Summorise()">Пройти тест</button>
+                <script>
+                    const API_LINK = "<%=dataE.API_LINK %>"
+                    async function Summorise() {
+
+                    }
+                    async function GoToQuestion() {
+                        try {
+                            response = await fetch(API_LINK + "api/test/questions/0", {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('GetQuestionFailed')
+                            }
+                            data = await response.json();
+                            console.log(data.answers.rows);
+                            QuestionsData = data.answers.rows;
+                            CurrentId = data.answers.rows[0].qid;
+
+                            response = await fetch(API_LINK + "api/test/_test/0", {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('GetQuestionFailed')
+                            }
+                            data = await response.json();
+                            console.log(data.answers.rows[0]);
+
+                            TestData = data.answers.rows[0];
+
+                            AllData =
+                            {
+                                TestData,
+                                QuestionsData,
+                                CurrentId
+                            }
+                            const Jdata = await JSON.stringify(AllData);
+                            setCookie("TestAllData", Jdata, 7);
+
+                            response = await fetch(API_LINK + "api/test/question/" + QuestionsData[0].qid, {
+                                method: 'GET',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('GetQuestionFailed')
+                            }
+                            data = await response.json();
+                            console.log(data.answers.rows[0]);
+
+                            TestAnswers = [];
+                            const ChosenAnswer = -1;
+                            for (let index = 0; index < QuestionsData.length; index++) {
+                                //  const element = array[index];
+                                TestAnswers.push({ QID: QuestionsData[index].qid, ChosenAnswer })
+                            }
+                            console.log(TestAnswers);
+                            const JdataTA = await JSON.stringify(TestAnswers);
+                            setCookie("TestAnswers", JdataTA, 7);
+                            window.location.href = '/test?id=' + CurrentId;
+
+                        }
+
+                        catch (error) {
+                            console.error('Error:', error);
+                        }
+                    }
+                    function setCookie(name, value, days) {
+                        let expires = "";
+                        if (days) {
+                            const date = new Date();
+                            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                            expires = "; expires=" + date.toUTCString();
+                        }
+                        document.cookie = name + "=" + (value || "") + expires + "; path=/";
+                    }
+                </script>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

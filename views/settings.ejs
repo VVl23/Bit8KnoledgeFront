@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки аккаунта</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #1e88e5;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: white;
+            margin: 0;
+        }
+
+        h2 {
+            color: #1e88e5;
+            margin-top: 0;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 50px;
+            /* Равномерный отступ между всеми элементами */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            margin: 15px 0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            margin-right: 10px;
+        }
+
+        .save-button {
+            background-color: #1e88e5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .save-button:hover {
+            background-color: #1565c0;
+        }
+
+        .avatar-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin-right: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 30px;
+        }
+
+        .avatar-change {
+            color: #1e88e5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .tab.active {
+            color: #1e88e5;
+            border-bottom: 2px solid #1e88e5;
+            font-weight: bold;
+        }
+
+        .container2 {
+            display: flex;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container2">
+
+        <%- include('perskab/sidebar.ejs', {activeItem : 'settings' })-%>
+
+            <div class="container">
+                <div class="tabs">
+                    <div class="tab active" onclick="window.location.href='#maing'">Основные</div>
+                    <div class="tab active" onclick="window.location.href='#maing'">Безопасность</div>
+                    <div class="tab active" onclick="window.location.href='#remider'">Уведомления</div>
+                    <div class="tab active" onclick="window.location.href='#theme'">Внешний вид</div>
+                </div>
+
+                <div id="maing" class="settings-card">
+                    <h2>Профиль</h2>
+
+
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" value="Иван">
+                        <label for="sname">Фамилия</label>
+                        <input type="text" id="name" value="Иванов">
+                        <label for="dateofbirth">Дата рождения</label>
+                        <input type="text" id="name" value="18.10.2003">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login">Login</label>
+                        <input type="email" id="email" value="sl">
+                        <label for="password">Пароль</label>
+                        <input type="email" id="email" value="228">
+                    </div>
+
+
+
+                </div>
+
+                <div class="settings-card">
+                    <h2>Настройки обучения</h2>
+
+                    <div class="form-group">
+                        <label for="language">Язык интерфейса</label>
+                        <select id="language">
+                            <option>Русский</option>
+                            <option>English</option>
+                            <option>Español</option>
+                        </select>
+                    </div>
+
+                    <div id="remider" class="checkbox-group">
+                        <label>Уведомления</label>
+
+                        <div class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span>Новые курсы</span>
+                        </div>
+
+                        <div class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span>Напоминания о занятиях</span>
+                        </div>
+
+                        <div class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Рекомендации</span>
+                        </div>
+                    </div>
+
+                    <div id="theme" class="form-group">
+                        <label for="theme">Тема оформления</label>
+                        <select id="theme">
+                            <option>Светлая</option>
+                            <option>Темная</option>
+                            <option>Системная</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="save-button">Сохранить изменения</button>
+            </div>
+    </div>
+
+</body>
+
+</html>

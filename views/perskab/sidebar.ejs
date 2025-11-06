@@ -1,0 +1,76 @@
+<style>
+    .sidebar {
+        width: 250px;
+        background-color: #1e88e5;
+        color: white;
+        padding: 20px 0;
+    }
+
+    .sidebar-profile {
+        text-align: center;
+        padding: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border: 3px solid white;
+    }
+
+    .menu {
+        margin-top: 20px;
+    }
+
+    .sidebar-menu-item {
+        padding: 12px 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .menu-item:hover {
+        background-color: #1565c0;
+    }
+
+    .menu-item.active {
+        background-color: #0d47a1;
+        border-left: 4px solid #ff9800;
+    }
+</style>
+<div class="sidebar">
+    <div class="sidebar-profile">
+        <img src="/images/Logo circle.png" alt="Фото профиля" class="profile-img">
+        <h3>Иван Иванов</h3>
+        <p>Студент</p>
+    </div>
+
+    <div class="menu">
+        <div class="sidebar-menu-item <%= activeItem === 'home' ? 'menu-item active' : '' %>"
+            onclick="window.location.href='/personalkab'">
+            <i class="icon-dashboard"></i> Главная
+        </div>
+
+        <div onclick="window.location.href='settings'"
+            class="sidebar-menu-item <%= activeItem === 'settings' ? 'menu-item active' : '' %>">
+            <i class="icon-settings"></i> Настройки
+        </div>
+        <div onclick="window.location.href='chatwithbot'"
+            class="sidebar-menu-item <%= activeItem === 'chatbot' ? 'menu-item active' : '' %>">
+            <i class="icon-settings"></i> Чат с ии
+        </div>
+        <div onclick="confirmLogout()" class="sidebar-menu-item">
+            <i class="icon-logout"></i> Выход
+        </div>
+        <script>
+            function confirmLogout() {
+                const isConfirmed = confirm("Вы точно хотите выйти из аккаунта?");
+                if (isConfirmed) {
+                    window.location.href = "/"; // Замените на нужный URL
+                }
+            }
+        </script>
+    </div>
+</div>

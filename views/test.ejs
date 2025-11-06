@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прохождение теста</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.2em;
+            margin: 10px 0;
+            color: #e74c3c;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            padding: 8px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .options label:hover {
+            background: #eee;
+        }
+
+        .btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            margin: 20px 0;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #2ecc71;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="test-title">Тест</h1>
+        <form id="testform">
+            <div class="question">
+                <div class="question-text" id="qt"></div>
+                <div class="options" id="options">
+
+                </div>
+            </div>
+
+            <button class="btn">Следующий вопрос</button>
+            <script>
+                testform.addEventListener('submit', submitF)
+                const IdQuestion = "<%= obj.idString %>"
+                console.log(IdQuestion);
+                const API_LINK = "<%= obj.dataE.API_LINK %>"
+                window.onload = async function () {
+                    try {
+                        response = await fetch(API_LINK + "api/test/question/" + IdQuestion, {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                        });
+                        if (!response.ok) {
+                            throw new Error('GetQuestionFailed')
+                        }
+                        data = await response.json();
+                        console.log(data.answers.rows[0]);
+                        const qt = document.getElementById('qt');
+                        qt.textContent = data.answers.rows[0].question_description;
+
+                        response = await fetch(API_LINK + "api/test/answers/" + IdQuestion, {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                        });
+                        if (!response.ok) {
+                            throw new Error('GetQuestionFailed')
+                        }
+                        data = await response.json();
+                        console.log(data.answers.rows);
+                        const optionse = document.getElementById('options');
+                        data.answers.rows.forEach((element, index) => {
+                            const label = document.createElement('label');
+
+                            const radio = document.createElement('input');
+                            radio.type = 'radio';
+                            radio.name = 'myRadio';
+                            radio.value = `${index + 1}`; // например: 1, 2, 3, 4
+                            radio.id = `opt${index + 1}`;
+
+                            label.appendChild(radio);
+                            label.appendChild(document.createTextNode(` ${element.answer_description}`));
+
+
+
+                            optionse.appendChild(label);
+                        });
+                    }
+
+                    catch (error) {
+                        console.error('Error:', error);
+                    }
+                }
+                async function submitF(event) {
+                    event.preventDefault();
+                    const Cook = getCookie("TestAllData");
+                    const Testdata = JSON.parse(Cook);
+                    console.log(Testdata.CurrentId);
+
+                    const entries = Object.entries(Testdata.QuestionsData);
+                    const index = entries.findIndex(item => item[1].qid === Testdata.CurrentId);
+
+                    const Cook2 = getCookie("TestAnswers");
+                    TestAnswers = JSON.parse(Cook2);
+                    const selectedValue = document.querySelector('input[name="myRadio"]:checked').value;
+                    TestAnswers[Testdata.CurrentId].ChosenAnswer = selectedValue - 1;
+                    console.log(TestAnswers);
+                    JData = JSON.stringify(TestAnswers);
+                    setCookie("TestAnswers", JData, 7)
+
+                    entries.forEach(item => console.log(item[1].qid === Testdata.CurrentId));
+                    console.log(entries);
+                    newCurID = 0;
+                    if (index + 1 == entries.length) {
+                        
+                        const isConfirmed = confirm("Вы точно хотите закончить тест?");
+                        if (isConfirmed) {
+                             window.location.href = "/finishtest";// Замените на нужный URL
+                             return;
+                        }
+                    }
+                    else {
+                        newCurID = Testdata.QuestionsData[(index + 1)].qid;
+                    }
+
+
+                    Testdata.CurrentId = newCurID;
+                    console.log(newCurID + "/" + typeof (entries[0][1].qid) + "/" + Testdata.QuestionsData[0].qid);
+
+                    JData = JSON.stringify(Testdata);
+                    setCookie("TestAllData", JData, 7)
+
+                    window.location.href = '/test?id=' + (newCurID);
+                }
+                function getCookie(name) {
+                    const nameEQ = name + "=";
+                    const ca = document.cookie.split(';');
+                    for (let i = 0; i < ca.length; i++) {
+                        let c = ca[i];
+                        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                    }
+                    return null;
+                }
+                function setCookie(name, value, days) {
+                    let expires = "";
+                    if (days) {
+                        const date = new Date();
+                        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                        expires = "; expires=" + date.toUTCString();
+                    }
+                    document.cookie = name + "=" + (value || "") + expires + "; path=/";
+                }
+            </script>
+        </form>
+        <button class="btn">Предыдущий вопрос</button>
+    </div>
+</body>
+
+</html>

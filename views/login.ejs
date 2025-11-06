@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Blue background */
+            color: white;
+            background-image: url("/images/stars.jpg");
+            background-size: cover;
+        }
+
+        header {
+            background-color: #1565c0;
+            /* Darker blue for header */
+            padding: 5px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #0d47a1;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style-type: none;
+            /* Removes bullet points */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            /* This makes the list items flex items */
+        }
+
+        nav ul a {
+
+            list-style-type: none;
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+
+        }
+
+
+
+        .container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 10px;
+            text-align: center;
+            width: 50%;
+            border-radius: 20px;
+            background-color: #1565c0;
+            max-height: 700px;
+        }
+
+        .course-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        footer {
+            background-color: #0d47a1;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .btn {
+            background-color: #ff9800;
+            color: white;
+            padding: 20px 100px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 8px auto;
+        }
+
+        .btntb {
+            background-color: transparent;
+            background-repeat: no-repeat;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            outline: none;
+            color: white;
+            display: block;
+            margin: 8px auto;
+        }
+
+        .pretty-input {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+
+
+        .vertical-center {
+
+            transform: translateX(33%);
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('mainpages/headerm.ejs')-%>
+        <header>
+            <h1 style="font-size: 72px; ">Вход</h1>
+        </header>
+
+
+
+        <div class="container">
+            <form id="fLogin">
+
+
+                <p><b>Логин</b></p>
+                <input name="loginInput" class="pretty-input" type="text"><br><br>
+                <p><b>Пароль</b></p>
+                <input name="passwordInput" type="password" class="pretty-input" type="text"><br><br>
+                <div>
+                    <button name="buttonLogin" type="submit" class="btn">Войти</button>
+                    <button style="margin-bottom: 60px;" class="btntb">забыли пароль?...</button>
+
+                    <script>
+                        const API_LINK = "<%=dataE.API_LINK %>"
+                        fLogin.addEventListener('submit', submitF)
+
+                        async function submitF(event) {
+                            event.preventDefault();
+                            const dat = {
+                                login: document.getElementsByName('loginInput')[0].value,
+                                password: document.getElementsByName('passwordInput')[0].value
+                            };
+                            const textd = await JSON.stringify(dat);
+                            try {
+
+                                const response = await fetch( API_LINK+"api/Login", {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: textd
+                                });
+
+
+                                //window.location.href = response.data;
+                                //response.json();
+                                if (!response.ok) {
+                                    throw new Error('Login failed')
+                                }
+                                const data = await response.json();
+                                console.log(data.token);
+                                const { token } = data.token;
+                                localStorage.setItem('jwtTokenLogin', token)
+                                console.log("Login successful! Token saved");
+                                window.location.href = '/personalkab';
+
+                            }
+
+
+                            catch (error) {
+                                console.error('Error:', error);
+                            }
+
+
+                        }
+
+
+
+                    </script>
+            </form>
+
+</body>
+
+</html>

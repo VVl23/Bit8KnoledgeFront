@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8bitKnowledge Main</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+
+            /* Blue background */
+
+        }
+
+        header {
+            background-color: transparent;
+            /* Darker blue for header */
+            padding: 20px;
+
+            text-align: center;
+        }
+
+        nav {
+            background-color: #0d47a1;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .bgst {
+            background-image: url("/images/stars.jpg");
+            background-size: cover;
+        }
+
+
+        nav ul a {
+
+            list-style-type: none;
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+
+        }
+
+        nav ul a.right-align {
+            margin-left: auto;
+            /* Pushes this item to the right */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .course-card {
+            color: black;
+            background-color: #d2e4f7;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        footer {
+            background-color: #0d47a1;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .btn {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .largebtn {
+            border: 2px solid black;
+            background-color: white;
+            background-color: #ff4d4d;
+            font-size: 20px;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 50px;
+
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            text-shadow:
+                3px 3px 0px black;
+
+
+
+        }
+
+        .vertical-center {
+
+            transform: translateX(33%);
+        }
+
+        hr {
+            display: block;
+            height: 1px;
+            border: 0;
+            border-top: 1px solid #a3b2c2;
+            margin: 1em 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body class="bgst">
+    <%- include('mainpages/headerm.ejs')-%>
+
+        <header>
+            <div>
+                <img height="300" src="/images/Logo.png" alt="My Image">
+
+            </div>
+
+
+        </header>
+
+
+
+        <div class="container">
+            <h2 style="color: aliceblue;">Наши курсы:</h2>
+
+            <div class="course-card">
+                <h2>Тренажёры по обучению бинарному счёту</h3>
+                    <hr />
+                    <p>Онлайн тренажёры по обучение восьмеричному, двоичному, десятичному счёту</p>
+                    <button class="btn">Приступить!</button>
+            </div>
+
+            <div class="course-card">
+                <h3>Обучающию матерьялы</h3>
+                <p>Бинарная матетматика, переводы из системы в систему</p>
+                <button class="btn">Приступить!</button>
+            </div>
+            <div class="vertical-center">
+                <button style="width:400px; height: 100px; " class="largebtn">Стать студентом X вуза сейчас!</button>
+            </div>
+
+
+        </div>
+</body>
+
+</html>
